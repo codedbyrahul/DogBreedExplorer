@@ -1,3 +1,4 @@
+
 # Resolve react_native_pods.rb with node to allow for hoisting
 require Pod::Executable.execute_command('node', ['-p',
   'require.resolve(
@@ -19,16 +20,27 @@ target 'TripareAI' do
 
   use_react_native!(
     :path => config[:reactNativePath],
-    # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
   post_install do |installer|
-    react_native_post_install(
-      installer,
-      config[:reactNativePath],
-      :mac_catalyst_enabled => false,
-      # :ccache_enabled => true
-    )
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |build_config|
+     build_config.build_settings['REACT_NATIVE_PATH'] =
+  File.expand_path(config[:reactNativePath], __dir__)
+
+      current_target = build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f
+
+      if current_target < 15.0
+        build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+    end
   end
+
+  react_native_post_install(
+    installer,
+    config[:reactNativePath],
+    :mac_catalyst_enabled => false
+  )
+end
 end
