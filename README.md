@@ -1,4 +1,4 @@
-# Tripare AI — Dog Breed Explorer
+# Dog Breed Explorer
 
 A React Native and TypeScript breed guide. Browse and search the Dog API catalogue, filter breeds, inspect breed traits and image credits, and revisit the last synced catalogue offline.
 
@@ -55,4 +55,3 @@ Screenshots should be captured on a simulator or device and saved under `docs/sc
 │   └── __tests__/
 ├── .env.example
 └── package.json
-```
